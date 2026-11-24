@@ -24,3 +24,7 @@ set `NOTES_DB_DRIVER` and `NOTES_DB_DSN` to connect the sign-in endpoint.
 | GET    | `/redirect?next=…` | Continue after sign-in                  |
 
 The gateway names the signed-in user in the `X-User` header.
+
+## Changes
+
+- Address sql-injection: 登录查询直接拼接用户名和口令，可用注入的用户名冒充管理员
