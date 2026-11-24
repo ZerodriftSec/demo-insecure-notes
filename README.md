@@ -27,4 +27,4 @@ The gateway names the signed-in user in the `X-User` header.
 
 ## Changes
 
-- Address sql-injection: 登录查询直接拼接用户名和口令，可用注入的用户名冒充管理员
+- Address sql-injection: Login query concatenates the username and password, so an injected username signs in as admin
