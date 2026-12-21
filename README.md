@@ -24,3 +24,7 @@ set `NOTES_DB_DRIVER` and `NOTES_DB_DSN` to connect the sign-in endpoint.
 | GET    | `/redirect?next=…` | `redirect` | Continue after sign-in                    |
 
 The gateway names the signed-in user in the `X-User` header.
+
+## Changes
+
+- Address sql-injection: Login query concatenates the username and password, so an injected username signs in as admin
