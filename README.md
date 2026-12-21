@@ -1,6 +1,6 @@
 # insecure-notes
 
-A small HTTP notes service with no dependencies outside the Go standard library.
+A small GoFrame-structured HTTP notes service with three domain modules (`auth`, `notes`, and `redirect`).
 
 ## Run
 
@@ -15,12 +15,12 @@ set `NOTES_DB_DRIVER` and `NOTES_DB_DSN` to connect the sign-in endpoint.
 
 ## Endpoints
 
-| Method | Path              | Purpose                                   |
-| ------ | ----------------- | ----------------------------------------- |
-| POST   | `/api/login`      | Sign in with `name` and `password`        |
-| GET    | `/api/notes`      | List the caller's notes                   |
-| POST   | `/api/notes`      | Create a note with `title` and `body`     |
-| GET    | `/api/notes/{id}` | Read a note                               |
-| GET    | `/redirect?next=…` | Continue after sign-in                  |
+| Method | Path               | Module     | Purpose                                   |
+| ------ | ------------------ | ---------- | ----------------------------------------- |
+| POST   | `/api/login`       | `auth`     | Sign in with `name` and `password`        |
+| GET    | `/api/notes`       | `notes`    | List the caller's notes                   |
+| POST   | `/api/notes`       | `notes`    | Create a note with `title` and `body`     |
+| GET    | `/api/notes/{id}`  | `notes`    | Read a note                               |
+| GET    | `/redirect?next=…` | `redirect` | Continue after sign-in                    |
 
 The gateway names the signed-in user in the `X-User` header.

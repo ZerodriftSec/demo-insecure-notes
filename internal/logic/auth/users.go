@@ -1,5 +1,5 @@
-// Package query reads account rows from the users table.
-package query
+// Package auth reads account rows from the users table.
+package auth
 
 import (
 	"context"

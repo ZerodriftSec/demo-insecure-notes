@@ -1,12 +1,14 @@
-// Package app wires the handlers of the notes service.
+// Package app wires the GoFrame module controllers of the notes service.
 package app
 
 import (
 	"database/sql"
 	"net/http"
 
-	"github.com/example/insecure-notes/internal/notes"
-	"github.com/example/insecure-notes/internal/web"
+	authctrl "github.com/example/insecure-notes/internal/controller/auth"
+	notesctrl "github.com/example/insecure-notes/internal/controller/notes"
+	redirectctrl "github.com/example/insecure-notes/internal/controller/redirect"
+	noteslogic "github.com/example/insecure-notes/internal/logic/notes"
 )
 
 // Handler returns the service's routes. The notes handlers own both the
@@ -14,10 +16,10 @@ import (
 // them without a redirect away from the collection.
 func Handler(db *sql.DB) http.Handler {
 	mux := http.NewServeMux()
-	notesHandler := notes.NewStore().Handler()
+	notesHandler := notesctrl.New(noteslogic.NewStore()).Handler()
 	mux.Handle("/api/notes", notesHandler)
 	mux.Handle("/api/notes/", notesHandler)
-	mux.HandleFunc("POST /api/login", web.Login(db))
-	mux.HandleFunc("GET /redirect", web.Redirect)
+	mux.HandleFunc("POST /api/login", authctrl.Login(db))
+	mux.HandleFunc("GET /redirect", redirectctrl.Redirect)
 	return mux
 }
